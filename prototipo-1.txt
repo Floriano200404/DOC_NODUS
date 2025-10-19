@@ -1,0 +1,71 @@
+Produto 1: App Cidadão "Nodus" (Mobile)
+Este aplicativo é a interface do cidadão para participação e controle social.
+Fluxo 1: Reportar Problema (Zeladoria)
+Tela A1: Login / Cadastro
+Objetivo: Autenticar o cidadão, garantindo 1 usuário = 1 CPF.
+Descrição Funcional: O usuário pode logar com CPF/Senha ou, preferencialmente, com o "Entrar com Gov.br", que valida a identidade e garante a unicidade para votações. O cadastro solicita o CPF e a localidade (Município ou Distrito), informação crucial para filtrar o conteúdo das próximas telas.
+Tela A2: Home (Painel do Cidadão)
+Objetivo: Servir como o "hub" central de ações para o cidadão.
+Descrição Funcional: Apresenta os botões de navegação principais:
+"Abrir um Chamado": Inicia o fluxo de reporte (leva para A3).
+"Meus Chamados": Permite acompanhar o status dos problemas reportados (leva para A2).
+"Orçamento Participativo": Leva para o módulo de votação de prioridades (leva para A4).
+
+
+Tela A3: Novo Chamado - Categoria
+Objetivo: Classificar o problema para roteamento e filtragem.
+Descrição Funcional: O usuário seleciona um ícone (ex: "Buraco na Via", "Lâmpada Queimada"). Esta seleção pré-classifica o "ticket" no painel do gestor.
+Tela A4: Novo Chamado - Detalhes
+Objetivo: Coletar as provas e dados essenciais para o gestor agir.
+Descrição Funcional: O usuário deve obrigatoriamente:
+Anexar Foto: Abre a câmera ou galeria, fornecendo a prova visual.
+Confirmar Local: O app captura o GPS, que roteia automaticamente o chamado para o Distrito correto (Jaci, Calama, etc.).
+O usuário pode adicionar uma descrição opcional. O botão "Enviar" cria o "ticket" no sistema.
+Tela A5: Sucesso! (Modal)
+Objetivo: Confirmar o envio e fornecer o protocolo de rastreio.
+Descrição Funcional: Exibe a mensagem de sucesso e o número do protocolo.
+Fluxo 2: Acompanhamento (Controle Social)
+Tela A6: Meus Chamados (Lista)
+Objetivo: Fornecer transparência e permitir a fiscalização do andamento.
+Descrição Funcional: Exibe uma lista de cards, apenas dos chamados abertos pelo usuário logado. Cada card mostra o status em tempo real ([Recebido], [Em Andamento], [Resolvido]), que é atualizado pelo gestor na Tela P3-D.
+Tela A2(LISTA): Detalhe do Chamado (Validação)
+Objetivo: Dar ao cidadão o poder de auditoria e validação  Esta é a tela principal do controle social.
+Descrição Funcional: Mostra a linha do tempo do status e a "Foto da Solução" (anexada pelo gestor). O usuário deve responder à pergunta "O problema foi resolvido?":
+[SIM]: O chamado é fechado. O dado alimenta o (Satisfação) no painel do Prefeito.
+[NÃO]: O chamado volta para a fila de "Pendentes" do gestor, forçando uma nova ação 
+Fluxo 3: Votação (Participação)
+Tela A8: Orçamento Participativo
+Objetivo: Executar a participação proativa permitindo que o cidadão ajude a definir prioridades.
+Descrição Funcional: O sistema filtra as enquetes pela localidade do usuário O cidadão vota (ex: "Asfalto na Rua B" vs. "Reforma da Praça"). O sistema garante "1 CPF, 1 Voto".
+
+Produto 2: Portal de Gestão "Nodus" (Web)
+Esta é a interface dos gestores para descentralização (Distrito) e monitoramento (QG).
+Tela P1: Login (Web)
+Objetivo: Autenticar gestores e direcioná-los com base em suas permissões.
+Descrição Funcional: Login por Matrícula/Senha. As contas são pré-cadastradas (RN 1.2, RN 1.3) para segurança. O sistema lê a permissão e envia o usuário para P2-D (Distrito) ou P2-M (QG).
+Visão 1: ADMINISTRADOR DO DISTRITO
+Tela P2-D: Dashboard do Distrito
+Objetivo: O painel de controle para o "gerente de campo" agir com autonomia.
+Descrição Funcional:
+Widget de Orçamento: A tela da descentralização . Mostra o "limite do cartão" , dando autonomia para gastos.
+Fila de Chamados: Lista os "tickets" abertos pelos cidadãos (A4), priorizados pela votação (A8).
+Tela P3-D: Atender Chamado
+Objetivo: A tela de execução e prestação de contas (RN 3.2).
+Descrição Funcional: O gestor atualiza o status (que o cidadão vê na A6). Para fechar o chamado, ele é obrigado a:
+Anexar "Foto da Solução": Prova que será exibida na A7.
+Anexar "Nota Fiscal": Presta contas do gasto.
+Registrar "Valor Gasto" (ex: R$ 150,00): O sistema subtrai automaticamente do Widget de Orçamento (P2-D).
+Visão 2: PREFEITO / SECRETÁRIO (QG Estratégico)
+Tela P2-M: Dashboard EstratégICO (Home QG)
+Objetivo: O "placar do jogo" do Prefeito. A tela de Monitoramento.
+Descrição Funcional: Exibe os KPIs estratégicos da cidade:
+Widget 1 (Metas PAEDS): A "cola" dos planos. Mostra o progresso (ex: "Infra: 60%"). O cálculo é feito pela soma de KPIs (ex: km de asfalto) e não por R$. Clicar leva para P3-M.
+Widget 2 (Desempenho Distritos): Mede a eficiência da descentralização (tempo de resposta, % resolvida).
+Widget 3 (Satisfação Cidadão): Puxa os dados dos botões [SIM] da Tela A7.
+Tela P3-M: Detalhe da Meta PAEDS (Drill-down)
+Objetivo: Conectar gastos (PPA) aos planos (PAEDS) (RN 4.2).
+Descrição Funcional: O Prefeito "dá um zoom" na meta (ex: "Infra: 60%"). A tela lista todos os projetos, de todas as secretarias e distritos, que estão "etiquetados" (RN 4.2) naquela meta. É aqui que ele identifica projetos em [ATRASADO].
+Tela P4-M: Fluxo de Integração (Anti-Silo)
+Objetivo: O "raio-X" da burocracia. Resolver os Silos.
+Descrição Funcional: Ao clicar no projeto [ATRASADO] da tela anterior, o Prefeito vê o "workflow" do processo. Um stepper vertical expõe visualmente onde o processo está parado (ex: Etapa 2: CAERD (PENDENTE - 12 dias)), permitindo uma ação gerencial direta.
+
